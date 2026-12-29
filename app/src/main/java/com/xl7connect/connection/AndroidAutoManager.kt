@@ -1,6 +1,7 @@
 package com.xl7connect.connection
 
 import android.app.UiModeManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -69,25 +70,50 @@ class AndroidAutoManager(private val context: Context) {
     }
 
     fun openAndroidAutoSettings() {
+        val candidates = listOf(
+            Intent().apply {
+                component = ComponentName(
+                    ANDROID_AUTO_PACKAGE,
+                    "com.google.android.projection.gearhead.companion.settings.DefaultSettingsActivity"
+                )
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            },
+            Intent().apply {
+                component = ComponentName(
+                    ANDROID_AUTO_PACKAGE,
+                    "com.google.android.apps.auto.components.settings.ui.CarSettingsActivity"
+                )
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            },
+            Intent("com.google.android.projection.gearhead.SETTINGS").apply {
+                setPackage(ANDROID_AUTO_PACKAGE)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+        )
+
+        for (intent in candidates) {
+            if (runCatching { context.startActivity(intent) }.isSuccess) return
+        }
+
         val launchIntent = context.packageManager.getLaunchIntentForPackage(ANDROID_AUTO_PACKAGE)
         if (launchIntent != null) {
             launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             if (runCatching { context.startActivity(launchIntent) }.isSuccess) return
         }
 
+        // Fallback: Android Auto App Info (user can tap "Additional settings in the app")
         val appDetailsIntent = Intent(
             Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
             Uri.fromParts("package", ANDROID_AUTO_PACKAGE, null)
         ).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        val openedDetails = runCatching { context.startActivity(appDetailsIntent) }.isSuccess
-        if (!openedDetails) {
-            val fallback = Intent(Settings.ACTION_SETTINGS).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            context.startActivity(fallback)
+        if (runCatching { context.startActivity(appDetailsIntent) }.isSuccess) return
+
+        val fallback = Intent(Settings.ACTION_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
+        context.startActivity(fallback)
     }
 
     companion object {

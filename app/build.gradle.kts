@@ -12,8 +12,8 @@ android {
         applicationId = "com.xl7connect"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
 
         // Keep only English and Indonesian resources to minimize APK size
         resourceConfigurations += listOf("en", "in")

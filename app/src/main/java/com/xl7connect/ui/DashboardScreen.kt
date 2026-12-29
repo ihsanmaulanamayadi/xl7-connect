@@ -182,6 +182,21 @@ fun DashboardScreen(
         }
 
         OutlinedButton(
+            onClick = onAndroidAutoCardClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp),
+            shape = RoundedCornerShape(10.dp),
+            border = BorderStroke(1.dp, AutoRed)
+        ) {
+            Text(
+                text = "Android Auto Settings (Head Unit Server)",
+                color = AutoTextPrimary,
+                fontSize = 14.sp
+            )
+        }
+
+        OutlinedButton(
             onClick = onSplitScreenClick,
             modifier = Modifier
                 .fillMaxWidth()

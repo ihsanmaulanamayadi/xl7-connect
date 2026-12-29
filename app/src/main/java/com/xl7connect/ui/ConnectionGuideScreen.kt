@@ -138,6 +138,25 @@ fun ConnectionGuideScreen(
                 "3. Unlock your phone and select 'File Transfer / Android Auto' if prompted.\n" +
                 "4. If Dashboard shows red 'Charging Only', replace the cable or clean the USB port."
         )
+
+        GuideCard(
+            title = "D. Head Unit Server (Android Auto Developer Mode)",
+            accentBorder = AutoRed,
+            body = "Needed when connecting to aftermarket Android head units (e.g. Headunit Reloaded / Wi-Fi mode).\n" +
+                "Android restricts third-party apps from starting Android Auto's internal server automatically, so follow these quick steps:\n\n" +
+                "1. Tap 'Open Android Auto Settings' below (if App Info opens, tap 'Additional settings in the app').\n" +
+                "2. Scroll to 'Version' at the bottom and tap it 10 times -> tap OK to enable Developer settings.\n" +
+                "3. Tap the 3-dot menu (top-right) -> 'Developer settings' -> 'Start head unit server'."
+        ) {
+            Button(
+                onClick = onOpenAndroidAuto,
+                modifier = Modifier.fillMaxWidth().height(48.dp),
+                shape = RoundedCornerShape(8.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = AutoRed)
+            ) {
+                Text("Open Android Auto Settings", color = Color.White)
+            }
+        }
     }
 }
 

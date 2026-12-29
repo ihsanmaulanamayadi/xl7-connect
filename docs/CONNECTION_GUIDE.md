@@ -27,3 +27,9 @@ Jangan samakan kedua koneksi ini:
 2. Hubungkan ke port USB data utama di konsol tengah Suzuki XL7.
 3. Buka kunci layar HP dan pilih mode **File Transfer / Android Auto** bila diminta.
 4. Jika indikator USB menunjukkan **Merah (Charging Only / Unconfigured)**, ganti kabel dengan kabel data resmi atau periksa port USB mobil.
+
+## D. Menyalakan Head Unit Server (Android Auto Developer Mode)
+Fitur ini diperlukan bila menggunakan head unit Android aftermarket (misalnya via Headunit Reloaded / mode Wi-Fi). Android tidak mengizinkan aplikasi pihak ketiga menyalakan server internal Android Auto secara otomatis.
+1. Ketuk tombol **Android Auto Settings (Head Unit Server)** di Dashboard atau **Connection Guide**. *(Jika terbuka halaman App Info Android Auto, ketuk **Pengaturan tambahan di aplikasi / Additional settings in the app**)*.
+2. Scroll ke bawah ke bagian **Version (Versi)** lalu ketuk **10 kali** berturut-turut → pilih **OK**.
+3. Ketuk ikon **titik tiga (⋮)** di pojok kanan atas → pilih **Developer settings** → ketuk **Start head unit server**.
