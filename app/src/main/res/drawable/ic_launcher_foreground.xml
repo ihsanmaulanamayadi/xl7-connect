@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist car silhouette + wireless arc in red & white -->
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M30,62 L35,48 C36.5,44 40,42 44,42 L64,42 C68,42 71.5,44 73,48 L78,62 L78,72 L72,72 L72,68 L36,68 L36,72 L30,72 Z M38,58 L70,58 L67,49 C66.2,47 64.5,46 62.5,46 L45.5,46 C43.5,46 41.8,47 41,49 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M43,34 C49,29 59,29 65,34" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M37,27 C47,19 61,19 71,27" />
+</vector>
