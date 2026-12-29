@@ -5,3 +5,7 @@
     public static int d(...);
     public static int i(...);
 }
+
+# Keep Android Auto CarAppService entry point
+-keep class com.xl7connect.car.XL7CarAppService { *; }
+

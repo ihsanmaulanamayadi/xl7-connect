@@ -12,8 +12,8 @@ android {
         applicationId = "com.xl7connect"
         minSdk = 29
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.1.0"
 
         // Keep only English and Indonesian resources to minimize APK size
         resourceConfigurations += listOf("en", "in")
@@ -76,4 +76,7 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.material3:material3")
+
+    // Official Google Android for Cars App Library (Android Auto Head Unit UI)
+    implementation("androidx.car.app:app:1.4.0")
 }
